@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple demo website hosted on Amazon S3." />
+  <title>AWS S3 Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">☁️</span>
+      <span class="brand-name">S3 Demo</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#welcome">Welcome</a>
+      <a href="#about">About</a>
+      <a href="jpg.html">JPG Images</a>
+      <a href="png.html">PNG Images</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero" id="welcome">
+      <div class="hero-inner">
+        <p class="eyebrow">Hosted on Amazon S3</p>
+        <h1>Welcome to the <span class="accent">Cloud</span></h1>
+        <p class="lead">
+          A tiny, fast, static website — just HTML, CSS, and JavaScript.
+          No servers to manage, no frameworks to build. Delivered straight
+          from an S3 bucket.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#docs">Read the Docs</a>
+          <a class="btn btn-ghost" href="#about">Learn More</a>
+        </div>
+        <p class="clock" id="clock" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>Why static?</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h3>Fast</h3>
+          <p>Plain files load instantly and scale effortlessly across the globe.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔒</div>
+          <h3>Simple</h3>
+          <p>No backend, no databases, no moving parts to secure or patch.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💰</div>
+          <h3>Cheap</h3>
+          <p>Pay only for storage and the bandwidth your visitors actually use.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <h2>Image gallery</h2>
+      <p class="section-lead">
+        Upload a JPG to the bucket and a Lambda function automatically converts
+        it to PNG. Browse both formats below.
+      </p>
+      <div class="cards">
+        <a class="card card-link" href="jpg.html">
+          <div class="card-icon" aria-hidden="true">🖼️</div>
+          <h3>JPG Images →</h3>
+          <p>The originals you upload to the <code>img/jpg/</code> folder.</p>
+        </a>
+        <a class="card card-link" href="png.html">
+          <div class="card-icon" aria-hidden="true">✨</div>
+          <h3>PNG Images →</h3>
+          <p>The auto-converted results in the <code>img/png/</code> folder.</p>
+        </a>
+      </div>
+
+      <div class="upload">
+        <button class="btn btn-primary" type="button" id="upload-toggle"
+                aria-expanded="false" aria-controls="upload-panel">Upload JPG</button>
+        <div class="upload-panel" id="upload-panel" hidden>
+          <label class="upload-label" for="upload-url">Link to a JPG image</label>
+          <div class="upload-row">
+            <input class="upload-input" type="url" id="upload-url"
+                   placeholder="https://example.com/photo.jpg" />
+            <button class="btn btn-primary" type="button" id="upload-submit">Upload</button>
+          </div>
+          <p class="upload-status" id="upload-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section docs" id="docs">
+      <h2>Learn more about AWS</h2>
+      <p class="section-lead">
+        Everything you need to build and host on Amazon Web Services lives in
+        the official documentation.
+      </p>
+      <div class="doc-links">
+        <a class="doc-link" href="https://docs.aws.amazon.com/" target="_blank" rel="noopener noreferrer">
+          <span>AWS Documentation Home</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="doc-link" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html" target="_blank" rel="noopener noreferrer">
+          <span>Hosting a Static Website on S3</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with plain HTML, CSS &amp; JavaScript · Served from Amazon S3</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
