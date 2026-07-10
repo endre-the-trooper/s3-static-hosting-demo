@@ -8,9 +8,9 @@ you shouldn't need to touch deploy.py.
 from pathlib import Path
 
 
-PROFILE = "demo"
-REGION = "us-east-1"
-BUCKET_NAME = "devops-fundamentals-demo-20260701"
+PROFILE = "<profile_name>"
+REGION = "<region>"
+BUCKET_NAME = "<name_for_s3_bucket>"
 
 SITE_DIR = Path(__file__).resolve().parent.parent / "website"
 
